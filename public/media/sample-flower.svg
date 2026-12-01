@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#b9ddc9"/>
+  <rect x="650" y="0" width="630" height="720" fill="#f8db61"/>
+  <circle cx="965" cy="350" r="200" fill="#315bff"/>
+  <circle cx="965" cy="350" r="100" fill="#ff704d"/>
+  <text x="84" y="126" fill="#1f2230" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="8">QUORALI MEDIA / VIDEO SAMPLE</text>
+  <text x="82" y="350" fill="#1f2230" font-family="Arial,sans-serif" font-size="80" font-weight="700" letter-spacing="-4">A LITTLE</text>
+  <text x="82" y="445" fill="#1f2230" font-family="Arial,sans-serif" font-size="80" font-weight="700" letter-spacing="-4">MORE FOCUS.</text>
+  <text x="86" y="530" fill="#1f2230" font-family="Arial,sans-serif" font-size="24" letter-spacing="2">CC0 SAMPLE FOOTAGE</text>
+  <rect x="84" y="585" width="116" height="52" rx="26" fill="#ff704d"/>
+  <path d="m132 600 20 11-20 11z" fill="#fff"/>
+</svg>

@@ -1,0 +1,2 @@
+import { SiteHeader } from "@/components/site-header";import { SiteFooter } from "@/components/site-footer";
+export default function Privacy(){return <div><SiteHeader/><main className="mx-auto max-w-3xl px-5 py-20"><h1 className="text-5xl font-semibold">Privacy Policy</h1><p className="mt-6 leading-8 text-zinc-600">This policy describes how Quorali Media collects and uses information submitted through this website. This draft is provided for setup and must be reviewed by qualified legal counsel before production launch.</p></main><SiteFooter/></div>}

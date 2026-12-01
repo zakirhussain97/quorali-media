@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#ff704d"/>
+  <path d="M760 0h520v720H930z" fill="#f8db61"/>
+  <circle cx="1015" cy="350" r="145" fill="#315bff"/>
+  <text x="84" y="126" fill="#1f2230" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="8">QUORALI MEDIA / VIDEO SAMPLE</text>
+  <text x="82" y="350" fill="#fff" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-4">STORY</text>
+  <text x="82" y="450" fill="#fff" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-4">IN MOTION.</text>
+  <text x="86" y="530" fill="#1f2230" font-family="Arial,sans-serif" font-size="24" letter-spacing="2">OPEN ANIMATION FOOTAGE</text>
+  <rect x="84" y="585" width="116" height="52" rx="26" fill="#315bff"/>
+  <path d="m132 600 20 11-20 11z" fill="#fff"/>
+</svg>

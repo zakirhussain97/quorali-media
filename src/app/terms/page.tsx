@@ -1,0 +1,2 @@
+import { SiteHeader } from "@/components/site-header";import { SiteFooter } from "@/components/site-footer";
+export default function Terms(){return <div><SiteHeader/><main className="mx-auto max-w-3xl px-5 py-20"><h1 className="text-5xl font-semibold">Terms and Conditions</h1><p className="mt-6 leading-8 text-zinc-600">These draft terms govern use of this website. They must be reviewed and finalized by qualified legal counsel before production launch.</p></main><SiteFooter/></div>}

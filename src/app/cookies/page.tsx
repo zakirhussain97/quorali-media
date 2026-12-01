@@ -1,0 +1,2 @@
+import { SiteHeader } from "@/components/site-header";import { SiteFooter } from "@/components/site-footer";
+export default function Cookies(){return <div><SiteHeader/><main className="mx-auto max-w-3xl px-5 py-20"><h1 className="text-5xl font-semibold">Cookie Policy</h1><p className="mt-6 leading-8 text-zinc-600">Cookie requirements and consent controls should be configured based on the analytics and tracking tools enabled for production. Review this policy with qualified legal counsel before launch.</p></main><SiteFooter/></div>}

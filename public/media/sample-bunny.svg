@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#315bff"/>
+  <circle cx="1000" cy="210" r="245" fill="#ff704d"/>
+  <circle cx="1010" cy="210" r="135" fill="#f8db61"/>
+  <path d="M820 480h360" stroke="#fff" stroke-width="2" opacity=".55"/>
+  <text x="84" y="126" fill="#f8db61" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="8">QUORALI MEDIA / VIDEO SAMPLE</text>
+  <text x="82" y="375" fill="#fff" font-family="Arial,sans-serif" font-size="92" font-weight="700" letter-spacing="-4">GOOD</text>
+  <text x="82" y="474" fill="#fff" font-family="Arial,sans-serif" font-size="92" font-weight="700" letter-spacing="-4">MOMENTS.</text>
+  <text x="86" y="540" fill="#fff" font-family="Arial,sans-serif" font-size="25" letter-spacing="2">OPENLY LICENSED SAMPLE FOOTAGE</text>
+  <rect x="84" y="593" width="116" height="52" rx="26" fill="#f8db61"/>
+  <path d="m132 608 20 11-20 11z" fill="#1f2230"/>
+</svg>

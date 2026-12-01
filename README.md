@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quorali Media
 
-## Getting Started
+Quorali Media is a website for a short-form video editing service. It presents how long-form videos can be repurposed into vertical clips for YouTube Shorts, Instagram Reels, and TikTok.
 
-First, run the development server:
+## What's included
+
+- Responsive marketing pages for services, industries, pricing, and work samples.
+- Short-form previews demonstrating centered 9:16 framing and on-screen captions.
+- Contact and consultation booking forms backed by Prisma and SQLite.
+- An admin area for reviewing incoming leads and bookings.
+- Shared monthly packages: Starter ($5 for 5 clips), Growth ($15 for 20 clips), and Scale ($29 for 50 clips).
+
+## Tech stack
+
+- Next.js 16, React 19, and TypeScript
+- Tailwind CSS 4
+- Prisma ORM with SQLite
+- Zod request validation
+
+## Getting started
+
+### Requirements
+
+- Node.js 20.9 or newer
+- npm
+
+### Install and configure
+
+```bash
+npm ci
+cp .env.example .env
+```
+
+Edit `.env` before running the app and set a unique admin password. Keep `.env` private; it is intentionally excluded from Git.
+
+The default `DATABASE_URL` stores the local SQLite database at `prisma/dev.db`. Initialize the database and create the sample pricing plans:
+
+```bash
+npx prisma db push
+npx prisma generate
+npm run prisma:seed
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The admin sign-in page is at `/admin/login` and uses `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run prisma:seed` | Add the sample pricing plans to the database |
 
-## Learn More
+## Database and deployment
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+SQLite is configured for local development. The database and its journal files are excluded from Git; use `prisma/schema.prisma` to manage the schema. For deployment, configure a persistent database location and protect it with backups. Do not commit credentials, production data, or `.env` files.

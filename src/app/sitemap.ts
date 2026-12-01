@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function sitemap(): MetadataRoute.Sitemap {const routes=["","about","work","industries","pricing","contact","booking","gaming","podcast","creator","business","privacy","terms","cookies"];return routes.map(route=>({url:`https://quoralimedia.com/${route}`,lastModified:new Date(),changeFrequency:route?"monthly":"weekly",priority:route?0.7:1}))}
