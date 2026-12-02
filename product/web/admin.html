@@ -422,7 +422,7 @@ function draw() {
     `<a class="nav-item" href="/app">${ic("arrowr")}<span class="label">Back to the app</span></a>
      <button class="nav-item" data-act="logout">${ic("signout")}<span class="label">Sign out</span></button>`;
   $("#title").textContent = title; $("#subtitle").textContent = sub;
-  $("#actions").innerHTML = `<button class="btn sm" data-act="refresh">Refresh</button>`;
+  $("#actions").innerHTML = `${S.tab === "overview" ? `<a class="btn sm primary" href="/app/ai">Manage AI service</a>` : ""}<button class="btn sm" data-act="refresh">Refresh</button>`;
   if (S.tab === "feedback") { if (!S.fb && !S.fbLoading) { S.fbLoading = true; loadFeedback().finally(() => S.fbLoading = false); } $("#view").innerHTML = drawFeedback(); return; }
   if (!a) return;
   const keep = document.activeElement?.id === "q" ? $("#q").selectionStart : null;

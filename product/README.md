@@ -139,6 +139,8 @@ python -m studio.admin grant you@example.com
 ```
 
 `revoke` and `list` work the same way. The admin dashboard is at `/admin` and answers "not found" to everyone else.
+From its Overview, choose **Manage AI service** to update and test the shared provider, model and API key. The key stays
+on the server; regular accounts cannot read or change it. The same settings are available at `/app/ai` to admins.
 
 ## How it is built
 

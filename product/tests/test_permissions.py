@@ -46,6 +46,10 @@ b, ub = signup("bob@example.com")
 check("first account is a normal user", ua["role"], "user")
 check("is_admin in signup body ignored", ua["is_admin"], False)
 check("the app says whether the AI is set up (the test copy has a stand-in)", a.get("/api/status").json()["ai"]["ready"], True)
+check("a normal user cannot read or change the shared AI service",
+      (a.get("/api/ai").status_code,
+       a.put("/api/ai", json={"provider": "gemini", "models": "m", "key": "x"}, headers=ORIGIN).status_code,
+       a.delete("/api/ai/key", headers=ORIGIN).status_code), (404, 404, 404))
 
 # ---- the admin area does not exist for them
 for who, c in (("anon", anon), ("user", a)):
@@ -87,6 +91,8 @@ check("alice still gets her tour", a.get("/api/status").json()["tour"], True)
 check("grant unknown email fails", cli("grant", "nobody@example.com").returncode, 1)
 check("grant alice", cli("grant", "alice@example.com").returncode, 0)
 check("admin page loads", a.get("/admin").status_code, 200)
+check("admin dashboard links directly to shared AI settings", 'href="/app/ai"' in a.get("/admin").text, True)
+check("an admin can view the shared AI settings", a.get("/api/ai").status_code, 200)
 check("bob still 404", b.get("/admin").status_code, 404)
 ov = a.get("/api/admin/overview")
 check("admin overview", ov.status_code, 200)
