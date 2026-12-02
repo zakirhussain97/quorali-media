@@ -386,7 +386,8 @@ def create(source: dict, options: dict, enqueue=True, creator=None, kind="video"
     job = {"id": jid, "user": ctx.uid(), "kind": kind, "creator": creator, "dir": str(d), "created": time.time(), "source": source,
            "options": opts, "status": "queued", "stage": "Waiting", "progress": 0.0,
            "title": source.get("name", ""), "uploader": "", "duration": 0, "clips": [], "error": None, "ai": {},
-           "output_height": 1280 if plan else config.OUT_H, "watermark": bool(plan and plan["watermark"]),
+           "output_height": int(plan["quality"] * 16 / 9) if plan else config.OUT_H,
+           "watermark": bool(plan and plan["watermark"]),
            # the campaign this video or recording is clipped for: the creator's campaign in use, unless one is named
            "campaign": camp}
     with _lock:

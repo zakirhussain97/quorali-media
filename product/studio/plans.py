@@ -13,6 +13,8 @@ CATALOG = (
     {"id": "studio", "name": "Studio", "price": 30, "videos": 30, "quality": 1080, "watermark": False, "available": False},
 )
 FREE = CATALOG[0]
+ADMIN_PRO = {"id": "admin-pro", "name": "Admin Pro", "price": 0, "videos": None, "quality": 1080,
+             "watermark": False, "available": True}
 _lock = threading.Lock()
 
 
@@ -36,9 +38,16 @@ def _reset_label():
 
 
 def entitlement(uid=None):
-    """Local, account-free installs keep their existing unlimited behavior."""
+    """Local installs stay unlimited; active admins get Pro, and other accounts get Free."""
     if not config.ACCOUNTS:
         return None
+    uid = uid or ctx.uid()
+    with db.engine.connect() as c:
+        admin = c.execute(sa.select(db.users.c.id).where(
+            db.users.c.id == uid, db.users.c.is_admin == sa.true(), db.users.c.disabled == sa.false()
+        )).first()
+    if admin:
+        return ADMIN_PRO
     return FREE
 
 
@@ -50,11 +59,11 @@ def _used(c, uid, period):
 def ensure_available(uid=None):
     uid = uid or ctx.uid()
     plan = entitlement(uid)
-    if not plan:
+    if not plan or plan["videos"] is None:
         return
     with db.engine.connect() as c:
         used = _used(c, uid, _period())
-    if used >= plan["videos"]:
+    if plan["videos"] is not None and used >= plan["videos"]:
         raise PlanLimitExceeded(
             f"You've used all {plan['videos']} source videos in this month's Free plan. "
             f"Your allowance renews on {_reset_label()}."
@@ -76,7 +85,7 @@ def reserve(uid, job_id):
         if exists:
             return
         used = _used(c, uid, period)
-        if used >= plan["videos"]:
+        if plan["videos"] is not None and used >= plan["videos"]:
             raise PlanLimitExceeded(
                 f"You've used all {plan['videos']} source videos in this month's Free plan. "
                 f"Your allowance renews on {_reset_label()}."
@@ -98,6 +107,7 @@ def summary(uid=None):
     plan = entitlement(uid)
     if not plan:
         return {"enabled": False, "plans": list(CATALOG)}
+    unlimited = plan["videos"] is None
     with db.engine.connect() as c:
         used = _used(c, uid, _period())
     return {
@@ -106,10 +116,11 @@ def summary(uid=None):
         "name": plan["name"],
         "used": used,
         "limit": plan["videos"],
-        "remaining": max(0, plan["videos"] - used),
+        "remaining": None if unlimited else max(0, plan["videos"] - used),
+        "unlimited": unlimited,
         "period": _period(),
         "resets_at": _next_period().isoformat(),
         "quality": plan["quality"],
         "watermark": plan["watermark"],
-        "plans": list(CATALOG),
+        "plans": [*CATALOG, ADMIN_PRO] if unlimited else list(CATALOG),
     }

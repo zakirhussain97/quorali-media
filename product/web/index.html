@@ -5926,15 +5926,16 @@ async function drawSettings() {
     }
     if (tab === "plan") {
       const p = S.plan = await api("/api/plan");
-      const pct = Math.min(100, Math.round(100 * p.used / Math.max(1, p.limit)));
+      const unlimited = p.limit == null;
+      const pct = unlimited ? 0 : Math.min(100, Math.round(100 * p.used / Math.max(1, p.limit)));
       const reset = new Date(p.resets_at).toLocaleDateString([], {day: "numeric", month: "long", year: "numeric"});
       body.innerHTML = `<section class="set-sec"><h2>Your plan</h2><p class="help">Each video means one original link, upload, or stream you submit. A source video can produce several short clips.</p>
-        <div class="card" style="margin-top:16px"><div class="card-head"><div><h2>${esc(p.name)}</h2><p class="sub">${p.used} of ${p.limit} source videos used this month · ${p.remaining} remaining</p></div><span class="pill">${esc(p.period)}</span></div>
-          <div class="stor-bar"><i style="width:${pct}%"></i></div><p class="sub" style="margin-top:10px">Allowance renews ${esc(reset)}.</p>
-          <p class="help" style="margin-top:14px">${p.quality}p exports with a Quorali watermark.</p></div>
+        <div class="card" style="margin-top:16px"><div class="card-head"><div><h2>${esc(p.name)}</h2><p class="sub">${unlimited ? `${p.used} source videos used this month · Unlimited` : `${p.used} of ${p.limit} source videos used this month · ${p.remaining} remaining`}</p></div><span class="pill">${esc(p.period)}</span></div>
+          ${unlimited ? "" : `<div class="stor-bar"><i style="width:${pct}%"></i></div>`}<p class="sub" style="margin-top:10px">${unlimited ? "No monthly source-video cap." : `Allowance renews ${esc(reset)}.`}</p>
+          <p class="help" style="margin-top:14px">${p.quality}p exports ${p.watermark ? "with a Quorali watermark" : "without a watermark"}.</p></div>
         <h2 style="margin-top:28px">Plans</h2><p class="help">Paid plans will be available when billing is added. No payment is taken now.</p>
         <div class="plans" style="margin-top:14px">${p.plans.map(plan => `<article class="plan" style="cursor:default"><b>${esc(plan.name)}${plan.id === p.current ? ` <span class="pill ok">Current</span>` : ""}</b>
-          <span>$${plan.price} / month</span><span>${plan.videos} source videos per month</span><span>${plan.quality}p ${plan.watermark ? "with Quorali watermark" : "without watermark"}</span>
+          <span>$${plan.price} / month</span><span>${plan.videos == null ? "Unlimited source videos per month" : `${plan.videos} source videos per month`}</span><span>${plan.quality}p ${plan.watermark ? "with Quorali watermark" : "without watermark"}</span>
           <button class="btn sm ${plan.id === p.current ? "ghost" : ""}" type="button" disabled>${plan.id === p.current ? "Current plan" : plan.available ? "Included" : "Coming soon"}</button></article>`).join("")}</div></section>`;
     }
     if (tab === "security") {

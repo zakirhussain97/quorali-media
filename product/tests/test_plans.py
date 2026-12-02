@@ -82,5 +82,23 @@ with ctx.as_user(failure_uid), patch.object(server, "_need_ai"), patch.object(se
     check("a failed file move does not consume quota or leave a job",
           (upload_failed, plans.summary(failure_uid)["used"], jobs.list_jobs()), (True, 0, []))
 
+admin_user, _ = auth._create("owner-plan@example.com", "Plan admin", password_hash="x")
+admin_uid = admin_user.id
+with db.engine.begin() as cn:
+    cn.execute(db.users.update().where(db.users.c.id == admin_uid).values(is_admin=True))
+with ctx.as_user(admin_uid):
+    for i in range(5):
+        plans.reserve(admin_uid, f"admin-source-{i}")
+    admin_job = jobs.create({"type": "file", "path": "", "name": "admin-quality-test.mp4"},
+                            {"template": "b-cam", "quality": 2160}, enqueue=False)
+    admin_quality = (admin_job["options"]["quality"], admin_job["output_height"], admin_job["watermark"])
+    jobs.delete(admin_job["id"])
+admin_summary = plans.summary(admin_uid)
+check("admins receive unlimited monthly Pro access",
+      (admin_summary["current"], admin_summary["limit"], admin_summary["remaining"],
+       admin_summary["used"], admin_summary["quality"], admin_summary["watermark"]),
+      ("admin-pro", None, None, 5, 1080, False))
+check("admin exports are 1080p without a watermark", admin_quality, (1080, 1920, False))
+
 print("\nALL PASSED" if not fails else f"\n{len(fails)} FAILED: {fails}")
 sys.exit(1 if fails else 0)
