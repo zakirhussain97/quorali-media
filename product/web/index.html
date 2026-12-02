@@ -2584,7 +2584,8 @@ function playerSrc(k, e) {
   if (k === "kick") return `https://player.kick.com/${encodeURIComponent(e)}?muted=true&autoplay=true`;
   return "";
 }
-const isYtRefused = j => /^YouTube (didn't hand|isn't letting)/.test(j.error || "") && j.source?.type === "url";
+const isYoutubeUrl = u => { try { const h = new URL(u).hostname.toLowerCase(); return h === "youtube.com" || h.endsWith(".youtube.com") || h === "youtu.be" || h.endsWith(".youtu.be"); } catch { return false; } };
+const isYtRefused = j => /^YouTube (didn't hand|isn't letting)/.test(j.error || "") && j.source?.type === "url" && isYoutubeUrl(j.source.url);
 const getVid = () => `<div class="getvid"><span class="nc-ic">${ic("down")}</span><div><b>Upload the video file to continue</b>
     <span>YouTube is requiring verification before this link can be downloaded, so Quorali can't fetch it right now. If you have permission to use the video, upload the source file; your settings stay the same.</span></div>
   <div class="gv-act"><button class="btn primary" data-act="regetfile">${ic("up")}Upload video</button></div></div>`;

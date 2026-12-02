@@ -242,7 +242,9 @@ def _usable(found: list, base: str, k: str) -> list:
     good = [m for m, c in zip(found, codes) if c == 200]
     busy = [m for m, c in zip(found, codes) if c == 0 or c >= 500]
     if not good and not busy and 429 in codes:
-        raise AIError("HTTP 429 The key has hit its limit for now.")
+        error = AIError("HTTP 429 The key has hit its limit for now.")
+        _notify_limit_reached(error)
+        raise error
     out = good + busy
     _checked[mark] = (time.time(), out)
     return out
@@ -318,6 +320,30 @@ class Unreadable(AIError):
 problem = {"text": "", "at": 0.0}       # why the AI last failed, for the dashboard; cleared when it answers again
 
 
+_LIMIT_MARKERS = ("quota", "resource_exhausted", "insufficient_quota", "billing", "no credit", "out of credits",
+                  "spending cap", "spend cap", "has hit its limit", "limit exceeded", "limit has been exceeded",
+                  "limit_exceeded", "limit_reached", "daily limit", "per day", "rate limit", "rate_limit")
+
+
+def limit_reached(e) -> bool:
+    text = str(e or "").lower()
+    return bool(getattr(e, "daily", False) or any(marker in text for marker in _LIMIT_MARKERS))
+
+
+def _notify_limit_reached(e):
+    if not limit_reached(e):
+        return
+    from . import alerts
+    service = label() or "The AI provider"
+    alerts.admins(
+        "ai-key-limit",
+        "AI API limit reached",
+        f"{service} reported an API usage or quota limit. It may be a temporary rate limit; if it persists, check "
+        "the provider's usage or replace the shared key in Admin > AI service.",
+        link="/app/ai",
+    )
+
+
 def is_busy(e) -> bool:
     """The service itself is overloaded or down for the moment (HTTP 5xx): the key and the setup are fine."""
     return bool(re.search(r"\bHTTP 5\d\d\b", str(e)))
@@ -354,6 +380,7 @@ def note_problem(e):
     why = explain(e)
     if why:
         problem.update(text=why, at=time.time())
+    _notify_limit_reached(e)
 
 
 def clear_problem():

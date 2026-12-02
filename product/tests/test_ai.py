@@ -4,12 +4,13 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 os.environ["PEAKCUT_DATA"] = tempfile.mkdtemp(prefix="pc-ai-")
 os.environ["DATABASE_URL"] = ""
 os.environ.update(PEAKCUT_AI_PROVIDER="gemini", PEAKCUT_AI_MODELS="model-a, model-b", PEAKCUT_AI_KEY="test-key-123456", PEAKCUT_AI_BASE_URL="")
 sys.path.insert(0, ".")
-from studio import ai, auth, brain, config, ctx, db, usage  # noqa: E402
+from studio import ai, alerts, auth, brain, config, ctx, db, usage  # noqa: E402
 
 db.init()
 fails = []
@@ -169,6 +170,21 @@ check("a 400 about the request itself is not called an unknown model",
 check("a 404 that is not about a model is not called an unknown model",
       "doesn't know" not in explained('HTTP 404 {"error": {"message": "Method not allowed for this path"}}'))
 check("quota is still quota", "limit" in explained('HTTP 429 {"error": {"status": "RESOURCE_EXHAUSTED"}}'))
+limit_alerts = []
+with patch.object(ai, "explain", return_value="The key reached its limit."), \
+        patch.object(alerts, "admins", side_effect=lambda *args, **kwargs: limit_alerts.append((args, kwargs))):
+    ai.note_problem(ai.AIError("HTTP 429 The key has hit its limit for now."))
+check("an exhausted API key sends admins a link to AI settings",
+      len(limit_alerts) == 1 and limit_alerts[0][0][0] == "ai-key-limit"
+      and limit_alerts[0][0][1] == "AI API limit reached" and limit_alerts[0][1]["link"] == "/app/ai")
+ai.clear_problem()
+limit_alerts.clear()
+check("provider rate_limit_exceeded responses are recognized", ai.limit_reached("rate_limit_exceeded"))
+with patch.object(ai, "explain", return_value="The AI service is busy."), \
+        patch.object(alerts, "admins", side_effect=lambda *args, **kwargs: limit_alerts.append((args, kwargs))):
+    ai.note_problem(ai.AIError("HTTP 429 Too many requests"))
+check("a generic temporary 429 does not claim the API key is exhausted", not limit_alerts)
+ai.clear_problem()
 ai.httpx.get, ai.httpx.post = real_get, real_post_fn
 
 print("ALL PASSED" if not fails else f"{len(fails)} failed")

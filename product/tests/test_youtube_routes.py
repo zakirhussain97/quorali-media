@@ -112,6 +112,7 @@ check("a real problem with the video is reported as it is, not retried", got, ("
 
 reset()
 check("other sites are asked once, plainly", media._yt("https://kick.com/x", lambda x: x), {})
+check("Twitch links are asked once, plainly", media._yt("https://www.twitch.tv/channel", lambda x: x), {})
 
 # the real functions go through the routes too
 reset()

@@ -310,11 +310,12 @@ def ask_ai(prompt, schema=None, purpose="AI call", timeout=None, audio=None, tem
 def _provider_trouble(e):
     """The AI service refusing every call (key refused, credit or quota used up for the day) stops clips for
     everyone on this server: the admins are told straight away (at most every half hour), not hours later."""
-    text, low = str(e or ""), str(e or "").lower()
+    text = str(e or "")
     if not text:
         return
-    refused = re.match(r"HTTP (401|403)\b", text) or "billing" in low or "spending cap" in low or "spend cap" in low or (
-        text.startswith("HTTP 429") and (getattr(e, "daily", False) or "per day" in low or "daily" in low))
+    if ai.limit_reached(e):
+        return
+    refused = re.match(r"HTTP (401|403)\b", text)
     if not refused:
         return
     try:
