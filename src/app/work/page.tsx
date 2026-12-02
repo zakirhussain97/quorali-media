@@ -3,8 +3,11 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ShortFormPreview } from "@/components/short-form-preview";
+import { clippingAppSignupUrl } from "@/lib/clipping-app-url";
 
 export default function WorkPage() {
+  const signupHref = clippingAppSignupUrl ?? "/contact";
+
   return (
     <div className="min-h-screen bg-[#f7f5f0] text-[#292b26]">
       <SiteHeader />
@@ -27,8 +30,8 @@ export default function WorkPage() {
               <Link href="#examples" className="inline-flex items-center gap-3 rounded-full bg-[#f8db61] px-6 py-4 text-sm font-bold text-[#20243a] shadow-[0_8px_0_rgba(27,39,100,.22)] transition hover:-translate-y-1">
                 Explore the examples <ArrowDown size={16} />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-4 text-sm font-semibold text-white transition hover:bg-white/10">
-                Start a project <ArrowUpRight size={16} />
+              <Link href={signupHref} className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-4 text-sm font-semibold text-white transition hover:bg-white/10">
+                {clippingAppSignupUrl ? "Create a free account" : "Get in touch"} <ArrowUpRight size={16} />
               </Link>
             </div>
           </div>

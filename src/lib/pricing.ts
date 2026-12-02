@@ -1,20 +1,26 @@
 export const plans = [
   {
+    name: "Free",
+    price: 0,
+    videos: 3,
+    description: "Try the full clipping workflow.",
+  },
+  {
     name: "Starter",
-    price: 5,
-    clips: 5,
-    description: "A low-cost way to start posting short-form.",
+    price: 10,
+    videos: 10,
+    description: "For a steady stream of new content.",
   },
   {
     name: "Growth",
-    price: 15,
-    clips: 20,
-    description: "For a steady weekly posting rhythm.",
+    price: 20,
+    videos: 20,
+    description: "For creators posting throughout the week.",
   },
   {
-    name: "Scale",
-    price: 29,
-    clips: 50,
-    description: "For creators sharing clips across channels.",
+    name: "Studio",
+    price: 30,
+    videos: 30,
+    description: "For a bigger monthly video pipeline.",
   },
 ] as const;

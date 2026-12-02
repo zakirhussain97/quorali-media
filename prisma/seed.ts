@@ -5,9 +5,10 @@ const prisma = new PrismaClient();
 async function main() {
   await prisma.pricingPlan.createMany({
     data: [
-      { name: "Starter", price: 5, description: "A low-cost way to start posting short-form.", deliverables: "5 short-form clips per month", active: true },
-      { name: "Growth", price: 15, description: "For a steady weekly posting rhythm.", deliverables: "20 short-form clips per month", featured: true, active: true },
-      { name: "Scale", price: 29, description: "For creators sharing clips across channels.", deliverables: "50 short-form clips per month", active: true },
+      { name: "Free", price: 0, description: "Try the full clipping workflow.", deliverables: "3 source videos per month; exports up to 720p with a Quorali watermark", active: true },
+      { name: "Starter", price: 10, description: "For a steady stream of new content.", deliverables: "10 source videos per month; planned 1080p exports without a watermark", active: false },
+      { name: "Growth", price: 20, description: "For creators posting throughout the week.", deliverables: "20 source videos per month; planned 1080p exports without a watermark", featured: true, active: false },
+      { name: "Studio", price: 30, description: "For a bigger monthly video pipeline.", deliverables: "30 source videos per month; planned 1080p exports without a watermark", active: false },
     ],
   });
 }
